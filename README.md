@@ -1,11 +1,20 @@
-# manggalabp17
+### Manggala
 
-Public workspace on GitHub. This account was recently cleaned up: from here on, everything I publish is maintained, documented, and has a clear purpose. Repositories I no longer maintain get deleted, not archived.
+> Student - builder of small tools.
 
-## What I build
+I build small tools and personal projects. The useful ones get published here, documented and maintained; the dead ones get deleted, not archived.
 
-Small tools and personal projects. Code that is only useful to me stays local; anything that could help someone else gets published with a README, setup instructions, and a license.
+[`🐦 @manggalabp17`](https://twitter.com/manggalabp17)
+[`💬 Open an issue`](https://github.com/manggalabp17/manggalabp17/issues)
 
-## Contact
+### 🚧 Currently working on
+<!-- recent-projects:start -->
+<!-- recent-projects:end -->
 
-Open an issue on the relevant repository. That is the fastest and most traceable way to reach me.
+### 📈 Recent activity
+<!-- recent-activity:start -->
+<!-- recent-activity:end -->
+
+---
+
+<sub>The live sections above are refreshed automatically by [GitHub Actions](.github/workflows/update-readme.yml) every 6 hours.</sub>
