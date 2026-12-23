@@ -47,15 +47,21 @@ def fmt_event(e):
         act = p.get("action", "")
         if act == "closed" and pr.get("merged"):
             act = "merged"
-        label = "#" + str(pr.get("number", "?")) + " " + (pr.get("title") or "")
-        return ("- Pull request " + act + ": [" + label + "](" +
-                (pr.get("html_url") or url) + ") on [" + repo + "](" + url + ")")
+        num = str(pr.get("number", "?"))
+        link = url + "/pull/" + num
+        title = (pr.get("title") or "").strip()
+        label = "#" + num + (": " + title if title else "")
+        return ("- Pull request " + act + ": [" + label + "](" + link +
+                ") on [" + repo + "](" + url + ")")
     if t == "IssuesEvent":
         i = p.get("issue", {})
         act = p.get("action", "")
-        label = "#" + str(i.get("number", "?")) + " " + (i.get("title") or "")
-        return ("- Issue " + act + ": [" + label + "](" +
-                (i.get("html_url") or url) + ") on [" + repo + "](" + url + ")")
+        num = str(i.get("number", "?"))
+        link = i.get("html_url") or (url + "/issues/" + num)
+        title = (i.get("title") or "").strip()
+        label = "#" + num + (": " + title if title else "")
+        return ("- Issue " + act + ": [" + label + "](" + link +
+                ") on [" + repo + "](" + url + ")")
     if t == "CreateEvent":
         return "- Created " + p.get("ref_type", "repository") + " in [" + repo + "](" + url + ")"
     if t == "WatchEvent":
@@ -71,7 +77,7 @@ def replace_section(text, marker, new_body):
     if not pattern.search(text):
         print("marker '" + marker + "' tidak ditemukan - dilewati")
         return text
-    return pattern.sub(lambda m: m.group(1) + new_body + m.group(3), text)
+    return pattern.sub(lambda m: m.group(1) + new_body + "\n" + m.group(3), text)
 
 
 def main():
